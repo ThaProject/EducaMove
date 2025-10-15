@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EducaMove</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      media="screen"
+      href="css/style.css"
+    />
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>EducaMove</h2>
+      <ul>
+        <li>HOME</li>
+        <li
+          data-info='
+        <div style="margin-bottom: 20px;">
+          <p>Veja todas as <strong>atividades de treino</strong> disponíveis para você. Cada atividade contém instruções detalhadas, nível de dificuldade e tempo estimado de execução.</p>
+        </div>'
+        >
+          LISTA DE ATIVIDADES
+        </li>
+
+        <li
+          data-info='
+        <div style="margin-bottom: 20px;">
+          <p>Visualize os detalhes de cada atividade individual, acompanhe seu progresso, marcações de conclusão e dicas especiais para melhorar seu desempenho.</p>
+        </div>'
+        >
+          VER ATIVIDADE
+        </li>
+
+        <li
+          data-info='
+        <div style="margin-bottom: 20px;">
+          <p>Confira o <strong>ranking de alunos</strong> baseado no desempenho, pontuação acumulada e participação nas atividades. Veja quem está no topo!</p>
+        </div>'
+        >
+          RANKING
+        </li>
+
+        <li
+          data-info='
+        <div style="margin-bottom: 20px;">
+          <p>Gerencie seu <strong>perfil de aluno</strong>, atualize informações pessoais, acompanhe seu histórico de atividades e metas alcançadas.</p>
+        </div>'
+        >
+          PERFIL
+        </li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <h1 class="main-title">EducaMove</h1>
+      <div id="info" class="info-box">
+        <div class="home-container">
+          <img
+            class="home-title"
+            src="img/educaMoveI.jpeg"
+            alt="Bem-vindo ao EducaMove"
+          />
+          <h3 class="home-subtitle">
+            Seu espaço para treinar, evoluir e acompanhar seu progresso
+          </h3>
+          <p class="home-text">
+            Bem-vindo ao EducaMove! Aqui você encontrará
+            <strong>atividades de treino práticas</strong>,
+            <strong>desafios semanais</strong> e
+            <strong>ranking de desempenho</strong> para manter sua motivação
+            sempre alta. Use este ambiente como um
+            <span class="highlight">centro de aprendizado interativo</span> onde
+            é possível acompanhar sua evolução, experimentar novos treinos e
+            melhorar suas habilidades de forma constante.
+          </p>
+
+          <div class="tips-box">
+            <h3 class="tips-title">Dicas rápidas</h3>
+            <ul class="tips-list">
+              <li>
+                Clique em um item da barra lateral para explorar cada seção.
+              </li>
+              <li>
+                Verifique suas atividades concluídas e pontuação acumulada.
+              </li>
+              <li>Use o ranking para se motivar e acompanhar seus colegas.</li>
+            </ul>
+          </div>
+
+          <p class="home-note">
+            Dica: Comece explorando a <strong>Lista de Atividades</strong> para
+            iniciar seu treino!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const items = document.querySelectorAll(".sidebar ul li");
+      const infoBox = document.getElementById("info");
+      const mainTitle = document.querySelector(".main-title");
+
+      const conteudoHome = infoBox.innerHTML;
+
+      mainTitle.textContent = "Bem-vindo ao EducaMove :)";
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          const info = item.getAttribute("data-info") || "";
+          const titulo = item.textContent.trim();
+
+          if (titulo.toUpperCase() === "HOME") {
+            infoBox.innerHTML = conteudoHome;
+            mainTitle.textContent = "Bem-vindo ao EducaMove :)";
+          } else {
+            infoBox.innerHTML = `<div class="conteudo-box">${info}</div>`;
+            mainTitle.textContent = titulo;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
